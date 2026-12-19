@@ -1,4 +1,4 @@
-# Flip AI — MVP 0.1
+# Flip AI — MVP 0.3
 
 A lightweight, no-build iPhone resale opportunity dashboard. The MVP runs locally in a browser and stores entries in `localStorage`.
 
@@ -12,7 +12,11 @@ Open `index.html` in a modern browser. No dependencies, API keys, paid services,
 - Manual listing entry with URL, model, storage, condition, battery, purchase price, expected resale price, and costs
 - Net profit, margin, and simple risk-adjusted ranking
 - Search, filters, sorting, CSV export
-- Local browser persistence
+- Local browser persistence (deals, budget, and price observations)
+- Deal lifecycle: considering, purchased, and sold
+- Realized estimated profit for sold entries
+- Editable investment budget and capital tied up in purchased phones
+- Delete entries from the watchlist
 
 ## Important limitations
 
@@ -21,6 +25,12 @@ Open `index.html` in a modern browser. No dependencies, API keys, paid services,
 - The current risk score is a transparent placeholder heuristic, not an AI inspection.
 - Do not scrape FINN or another marketplace without permission. Implement a source adapter only for an authorized API/feed or another permitted data source.
 - Actual resale proceeds, fees, shipping, repairs, fraud risk, tax, and consumer obligations must be considered before buying.
+
+## Current data model notes
+
+- A sold entry's profit is calculated from its estimated resale price minus purchase price and costs; it is not confirmed cash received.
+- The app remains browser-local. Data is not synced across devices and can be lost if browser storage is cleared. Export CSV regularly.
+- The budget is a planning input, not a bank balance or live account connection.
 
 ## Next engineering steps
 
